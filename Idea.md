@@ -1,6 +1,6 @@
 
 ```js
-const store = new Relight({
+const CountStore = new Relight({
   count: 1,
   add: (dispatch, state) => {
     dispatch({count: state.count + 1})
@@ -9,3 +9,8 @@ const store = new Relight({
 
 ```
 ***
+```js
+const RootStore = new LightState({
+  countStore: CountStore
+})
+```
