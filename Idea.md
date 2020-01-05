@@ -10,7 +10,22 @@ const CountStore = new Relight({
 ```
 ***
 ```js
-const RootStore = new LightState({
+const RootStore = new Relight({
   countStore: CountStore
+})
+```
+***
+```js
+const RootStore = new Relight({
+  globalCount: 1,
+  countStore: CountStore,
+  otherStore: OtherStore,
+  globalAction: (dispatch, state) => {
+    // change other store
+    dispatch({countStore: state.countStore.count})
+  },
+  updateGlobalCount() => {
+    dispatch({globalCount: state.globalCount})
+  }
 })
 ```
